@@ -1,5 +1,7 @@
 # AI Novel Studio
 
+![CI](https://github.com/<OWNER>/<REPOSITORY>/actions/workflows/ci.yml/badge.svg)
+
 Version 1.0.0
 
 Foundation for a local Python pipeline that transforms novel content into
@@ -8,7 +10,7 @@ configuration, logging, CLI, tests, and development tooling only.
 
 ## Requirements
 
-- Python 3.12
+- Python 3.11+
 
 ## Installation
 
