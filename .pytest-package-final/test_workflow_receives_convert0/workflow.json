@@ -1,0 +1,1 @@
+{"positive_node": {"text": "{{positive_prompt}}"}, "negative_node": {"text": "{{negative_prompt}}"}}
