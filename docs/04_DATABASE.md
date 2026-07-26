@@ -1,4 +1,4 @@
-# AI Novel Studio - DATABASE.md
+# ARCHIVED — AI Novel Studio - DATABASE.md
 
 
 # 1. Database Philosophy

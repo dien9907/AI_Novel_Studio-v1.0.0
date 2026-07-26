@@ -1,0 +1,8 @@
+renderers:
+  directory: renderers
+  id: illustrious-xl-cinematic-v1
+  environment:
+    required_checkpoints:
+      - Illustrious-XL-v2.0.safetensors
+    required_loras:
+      - StS-Illustrious-Detail-Slider-v1_0.safetensors

@@ -1,0 +1,7 @@
+name: flashback
+camera_intensity: low
+motion: slow
+lighting: soft
+contrast: muted
+effects: [soft glow]
+composition_hints: [diffused edges, nostalgic framing]

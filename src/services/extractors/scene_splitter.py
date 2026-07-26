@@ -2,19 +2,8 @@
 
 from __future__ import annotations
 
-try:
-    from ...models.story_analysis import (
-        CharacterAnalysis,
-        LocationAnalysis,
-        SceneSuggestion,
-    )
-except ImportError:
-    from models.story_analysis import (
-        CharacterAnalysis,
-        LocationAnalysis,
-        SceneSuggestion,
-    )
-from .emotion_analyzer import EmotionAnalyzer
+from models.story_analysis import CharacterAnalysis, LocationAnalysis, SceneSuggestion
+from services.extractors.emotion_analyzer import EmotionAnalyzer
 
 
 class SceneSplitter:

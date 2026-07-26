@@ -8,28 +8,16 @@ from typing import Any
 
 from pydantic import ValidationError
 
-try:
-    from ..models.story_analysis import ChapterInput, StoryAnalysis
-    from .extractors import (
-        CharacterExtractor,
-        EmotionAnalyzer,
-        EventExtractor,
-        LocationExtractor,
-        PurposeAnalyzer,
-        SceneSplitter,
-        SummaryGenerator,
-    )
-except ImportError:
-    from models.story_analysis import ChapterInput, StoryAnalysis
-    from services.extractors import (
-        CharacterExtractor,
-        EmotionAnalyzer,
-        EventExtractor,
-        LocationExtractor,
-        PurposeAnalyzer,
-        SceneSplitter,
-        SummaryGenerator,
-    )
+from models.story_analysis import ChapterInput, StoryAnalysis
+from services.extractors import (
+    CharacterExtractor,
+    EmotionAnalyzer,
+    EventExtractor,
+    LocationExtractor,
+    PurposeAnalyzer,
+    SceneSplitter,
+    SummaryGenerator,
+)
 
 
 class StoryAnalyzer:

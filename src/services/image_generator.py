@@ -13,12 +13,8 @@ from typing import Any, Protocol
 
 from pydantic import ValidationError
 
-try:
-    from ..models.image_generation import ImageGeneratorSettings, ImageGenerationResult
-    from ..models.prompt import Prompt, PromptCollection
-except ImportError:
-    from models.image_generation import ImageGeneratorSettings, ImageGenerationResult
-    from models.prompt import Prompt, PromptCollection
+from models.image_generation import ImageGeneratorSettings, ImageGenerationResult
+from models.prompt import Prompt, PromptCollection
 
 logger = logging.getLogger(__name__)
 PNG_SIGNATURE = b"\x89PNG"
@@ -144,6 +140,9 @@ class ImageGenerator:
     def generate(self, prompt_collection: PromptCollection) -> list[Path]:
         """Generate images for all prompts, continuing after individual failures."""
 
+        shot_ids = [prompt.shot_id for prompt in prompt_collection.prompts]
+        if len(shot_ids) != len(set(shot_ids)):
+            raise ConfigurationError("Prompt collection contains duplicate shot IDs")
         logger.info(
             "Starting image generation for %d prompts", len(prompt_collection.prompts)
         )
@@ -231,7 +230,32 @@ class ImageGenerator:
         return ", ".join(prompt.negative.quality)
 
     def _workflow(self, positive: str, negative: str) -> dict[str, Any]:
-        return self._replace_placeholders(self._workflow_template, positive, negative)
+        replacements = {
+            "positive_prompt": positive,
+            "negative_prompt": negative,
+            "seed": self.settings.seed,
+            "steps": self.settings.steps,
+            "cfg": self.settings.cfg,
+            "sampler": self.settings.sampler,
+            "scheduler": self.settings.scheduler,
+            "width": self.settings.width,
+            "height": self.settings.height,
+        }
+        workflow = self._replace_placeholders(self._workflow_template, replacements)
+        unresolved = sorted(
+            placeholder
+            for placeholder in (
+                "positive_prompt", "negative_prompt", "seed", "steps", "cfg",
+                "sampler", "scheduler", "width", "height", "filename",
+            )
+            if f"{{{{{placeholder}}}}}" in json.dumps(workflow)
+        )
+        if unresolved:
+            raise WorkflowError(
+                "Workflow contains unresolved placeholders: "
+                + ", ".join(f"{{{{{item}}}}}" for item in unresolved)
+            )
+        return workflow
 
     def _load_workflow(self) -> dict[str, Any]:
         try:
@@ -270,20 +294,19 @@ class ImageGenerator:
     def _replace_placeholders(
         cls,
         value: Any,
-        positive: str,
-        negative: str,
+        replacements: dict[str, Any],
     ) -> Any:
         if isinstance(value, dict):
             return {
-                key: cls._replace_placeholders(item, positive, negative)
+                key: cls._replace_placeholders(item, replacements)
                 for key, item in value.items()
             }
         if isinstance(value, list):
             return [
-                cls._replace_placeholders(item, positive, negative) for item in value
+                cls._replace_placeholders(item, replacements) for item in value
             ]
-        if value == "{{positive_prompt}}":
-            return positive
-        if value == "{{negative_prompt}}":
-            return negative
+        if isinstance(value, str) and value.startswith("{{") and value.endswith("}}"):
+            placeholder = value[2:-2].strip()
+            if placeholder in replacements:
+                return replacements[placeholder]
         return value

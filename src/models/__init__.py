@@ -1,10 +1,10 @@
 """Domain data models."""
 
-from .character_memory import CharacterAppearance, CharacterRecord
-from .image_generation import ImageGenerationResult, ImageGeneratorSettings
-from .prompt import NegativePrompt, PositivePrompt, Prompt, PromptCollection, PromptSet
-from .storyboard import Shot, Storyboard, StoryboardScene
-from .video_generation import VideoGenerationResult, VideoGeneratorSettings
+from models.character_memory import CharacterAppearance, CharacterRecord
+from models.image_generation import ImageGenerationResult, ImageGeneratorSettings
+from models.prompt import NegativePrompt, PositivePrompt, Prompt, PromptCollection, PromptSet
+from models.storyboard import Shot, Storyboard, StoryboardScene
+from models.video_generation import VideoGenerationResult, VideoGeneratorSettings
 
 __all__ = [
     "CharacterAppearance",

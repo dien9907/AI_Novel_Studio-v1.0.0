@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from .render_pipeline import RenderPipeline
+from app.render_pipeline import RenderPipeline
 
 
 def build_parser() -> argparse.ArgumentParser:

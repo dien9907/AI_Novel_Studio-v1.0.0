@@ -6,14 +6,9 @@ import json
 import logging
 from pathlib import Path
 
-try:
-    from ..models.character_memory import CharacterRecord
-    from ..models.story_analysis import StoryAnalysis
-    from ..utils.normalization import name_to_id, normalize_name
-except ImportError:
-    from models.character_memory import CharacterRecord
-    from models.story_analysis import StoryAnalysis
-    from utils.normalization import name_to_id, normalize_name
+from models.character_memory import CharacterRecord
+from models.story_analysis import StoryAnalysis
+from utils.normalization import name_to_id, normalize_name
 
 logger = logging.getLogger(__name__)
 
@@ -102,4 +97,3 @@ class CharacterMemory:
 
         self.save()
         return self._characters
-

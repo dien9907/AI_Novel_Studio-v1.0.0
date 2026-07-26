@@ -1,12 +1,12 @@
 """Independently replaceable story-analysis components."""
 
-from .character_extractor import CharacterExtractor
-from .emotion_analyzer import EmotionAnalyzer
-from .event_extractor import EventExtractor
-from .location_extractor import LocationExtractor
-from .purpose_analyzer import PurposeAnalyzer
-from .scene_splitter import SceneSplitter
-from .summary_generator import SummaryGenerator
+from services.extractors.character_extractor import CharacterExtractor
+from services.extractors.emotion_analyzer import EmotionAnalyzer
+from services.extractors.event_extractor import EventExtractor
+from services.extractors.location_extractor import LocationExtractor
+from services.extractors.purpose_analyzer import PurposeAnalyzer
+from services.extractors.scene_splitter import SceneSplitter
+from services.extractors.summary_generator import SummaryGenerator
 
 __all__ = [
     "CharacterExtractor",

@@ -1,0 +1,7 @@
+name: combat
+camera_intensity: high
+motion: dynamic
+lighting: dramatic
+contrast: strong
+effects: [motion blur, particles]
+composition_hints: [diagonal action lines, dynamic framing]

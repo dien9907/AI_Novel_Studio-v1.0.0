@@ -1,4 +1,4 @@
-# AI Novel Studio - PROJECT.md
+# ARCHIVED — AI Novel Studio - PROJECT.md
 
 ## 1. Project Overview
 

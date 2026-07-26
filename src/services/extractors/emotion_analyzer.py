@@ -4,10 +4,7 @@ from __future__ import annotations
 
 import re
 
-try:
-    from ...models.story_analysis import EmotionalFlow
-except ImportError:
-    from models.story_analysis import EmotionalFlow
+from models.story_analysis import EmotionalFlow
 
 
 class EmotionAnalyzer:

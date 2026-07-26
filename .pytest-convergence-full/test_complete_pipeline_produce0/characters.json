@@ -1,0 +1,15 @@
+[
+  {
+    "id": "luna",
+    "name": "Luna",
+    "aliases": [],
+    "role": "protagonist",
+    "importance": "major",
+    "first_appearance": true,
+    "last_seen": "001",
+    "appearance": null,
+    "personality": [],
+    "relationships": [],
+    "notes": []
+  }
+]

@@ -3,15 +3,15 @@
 import json
 from pathlib import Path
 
-from src.models.character_memory import CharacterAppearance, CharacterRecord
-from src.models.prompt import (
+from models.character_memory import CharacterAppearance, CharacterRecord
+from models.prompt import (
     NegativePrompt,
     PositivePrompt,
     Prompt,
     PromptCollection,
 )
-from src.models.storyboard import Shot, Storyboard, StoryboardScene
-from src.services.prompt_generator import ProductionPromptGenerator
+from models.storyboard import Shot, Storyboard, StoryboardScene
+from services.prompt_generator import ProductionPromptGenerator
 
 
 def character_memory() -> list[CharacterRecord]:

@@ -1,9 +1,6 @@
 """Important-event extraction component."""
 
-try:
-    from ...models.story_analysis import ImportantEvent
-except ImportError:
-    from models.story_analysis import ImportantEvent
+from models.story_analysis import ImportantEvent
 
 
 class EventExtractor:

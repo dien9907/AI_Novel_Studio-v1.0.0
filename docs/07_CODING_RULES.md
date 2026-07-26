@@ -1,4 +1,4 @@
-# AI Novel Studio - CODING_RULES.md
+# ARCHIVED — AI Novel Studio - CODING_RULES.md
 
 
 # 1. General Principles

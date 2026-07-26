@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from src.models.image_generation import ImageGeneratorSettings
-from src.models.prompt import NegativePrompt, PositivePrompt, Prompt, PromptCollection
-from src.services.image_generator import (
+from models.image_generation import ImageGeneratorSettings
+from models.prompt import NegativePrompt, PositivePrompt, Prompt, PromptCollection
+from services.image_generator import (
     ComfyUIError,
     ImageDownloadError,
     ImageGenerator,
@@ -196,6 +196,33 @@ def test_generation_continues_after_one_prompt_fails(tmp_path: Path) -> None:
 
     assert [path.name for path in paths] == ["001-01-002.png"]
     assert (tmp_path / "output" / "images" / "001-01-002.png").exists()
+
+
+def test_comfyui_filename_is_not_exposed_and_shot_id_owns_output_name(tmp_path: Path) -> None:
+    workflow = tmp_path / "workflow.json"
+    make_workflow(workflow)
+    client = FakeComfyUIClient()
+    generator = ImageGenerator(make_settings(tmp_path, workflow), client)
+
+    paths = generator.generate(
+        PromptCollection(chapter_id="chapter_001", prompts=[make_prompt("chapter_001-001")])
+    )
+
+    assert paths == [tmp_path / "output" / "images" / "chapter_001-001.png"]
+    assert not (tmp_path / "output" / "images" / "prompt-1.png").exists()
+
+
+def test_duplicate_shot_ids_are_rejected(tmp_path: Path) -> None:
+    workflow = tmp_path / "workflow.json"
+    make_workflow(workflow)
+    generator = ImageGenerator(make_settings(tmp_path, workflow), FakeComfyUIClient())
+    prompts = PromptCollection(
+        chapter_id="chapter_001",
+        prompts=[make_prompt("chapter_001-001"), make_prompt("chapter_001-001")],
+    )
+
+    with pytest.raises(ValueError, match="duplicate shot IDs"):
+        generator.generate(prompts)
 
 
 def test_output_directory_is_created(tmp_path: Path) -> None:

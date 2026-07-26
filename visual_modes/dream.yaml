@@ -1,0 +1,7 @@
+name: dream
+camera_intensity: high
+motion: fluid
+lighting: surreal
+contrast: stylized
+effects: [mist, glow]
+composition_hints: [layered depth, unusual perspective]

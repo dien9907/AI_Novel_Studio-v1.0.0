@@ -1,0 +1,26 @@
+{
+  "chapter_id": "001",
+  "prompts": [
+    {
+      "shot_id": "001-01-001",
+      "positive": {
+        "character": "",
+        "environment": "Bedroom",
+        "camera": "wide shot",
+        "emotion": "Confusion",
+        "style": "cinematic anime"
+      },
+      "negative": {
+        "quality": [
+          "low quality",
+          "blurry",
+          "bad anatomy",
+          "extra fingers",
+          "duplicate",
+          "watermark",
+          "text"
+        ]
+      }
+    }
+  ]
+}

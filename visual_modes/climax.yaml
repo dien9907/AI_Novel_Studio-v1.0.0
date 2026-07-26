@@ -1,0 +1,7 @@
+name: climax
+camera_intensity: very high
+motion: kinetic
+lighting: extreme
+contrast: high
+effects: [particles, dramatic atmosphere]
+composition_hints: [strong silhouette, maximal depth]

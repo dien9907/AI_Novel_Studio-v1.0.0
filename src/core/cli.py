@@ -3,13 +3,9 @@
 import argparse
 from pathlib import Path
 
-from .config import get_settings
-from .logging import configure_logging
-
-try:
-    from ..services.story_analyzer import StoryAnalyzer
-except ImportError:
-    from services.story_analyzer import StoryAnalyzer
+from core.config import get_settings
+from core.logging import configure_logging
+from services.story_analyzer import StoryAnalyzer
 
 
 def build_parser() -> argparse.ArgumentParser:

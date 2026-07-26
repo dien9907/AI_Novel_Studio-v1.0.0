@@ -1,0 +1,15 @@
+{
+  "chapter_id": "chapter-1",
+  "title": "Chapter",
+  "summary": "Summary",
+  "characters": [],
+  "locations": [],
+  "important_events": [],
+  "emotional_flow": {
+    "beginning": "calm",
+    "middle": "calm",
+    "ending": "calm"
+  },
+  "story_purpose": [],
+  "scene_suggestions": []
+}

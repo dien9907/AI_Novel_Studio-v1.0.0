@@ -1,4 +1,4 @@
-# AI Novel Studio - TASKS.md
+# ARCHIVED — AI Novel Studio - TASKS.md
 
 
 # Development Strategy

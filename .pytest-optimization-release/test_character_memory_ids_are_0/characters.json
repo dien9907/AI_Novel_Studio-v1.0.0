@@ -1,0 +1,28 @@
+[
+  {
+    "id": "lac_nam",
+    "name": "Lạc Nam",
+    "aliases": [],
+    "role": "protagonist",
+    "importance": "major",
+    "first_appearance": true,
+    "last_seen": "001",
+    "appearance": null,
+    "personality": [],
+    "relationships": [],
+    "notes": []
+  },
+  {
+    "id": "tieu_vu",
+    "name": "Tiểu Vũ",
+    "aliases": [],
+    "role": "supporting character",
+    "importance": "supporting",
+    "first_appearance": false,
+    "last_seen": "001",
+    "appearance": null,
+    "personality": [],
+    "relationships": [],
+    "notes": []
+  }
+]

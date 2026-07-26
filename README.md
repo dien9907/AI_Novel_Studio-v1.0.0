@@ -2,11 +2,12 @@
 
 ![CI](https://github.com/<OWNER>/<REPOSITORY>/actions/workflows/ci.yml/badge.svg)
 
-Version 1.0.0
+Version 2.0.0
 
-Foundation for a local Python pipeline that transforms novel content into
-structured cinematic production data. Task 001 provides the project layout,
-configuration, logging, CLI, tests, and development tooling only.
+Local orchestration pipeline that transforms novel content into structured
+cinematic production data. Runtime configuration, provider selection, renderer
+resolution, versioned prompts, validation, and deterministic fallbacks are
+active.
 
 ## Requirements
 
@@ -30,12 +31,27 @@ python -m pip install -e ".[dev]"
 ai-novel-studio
 ```
 
-The CLI currently performs a foundation health check only. Narrative analysis,
-image generation, and ComfyUI integration are intentionally not implemented.
+The CLI supports chapter analysis and rendering. Rendering is selected through
+the renderer abstraction; ComfyUI remains a backend implementation.
 
-## Story Analyzer MVP
+## Runtime architecture
 
-Task 002 analyzes one structured chapter and writes `story_analysis.json`:
+Runtime configuration is loaded from `configs/providers.yaml`,
+`configs/renderers.yaml`, `configs/visual_modes.yaml`, and
+`configs/pipeline.yaml`. Agents are created through the provider registry and
+use versioned prompt assets through `PromptLoader`.
+
+Renderer packages are resolved by `RendererManager` and `RendererResolver`.
+Judge scoring is separate from deterministic decisions through
+`JudgeDecisionEngine`.
+
+## Compatibility service APIs
+
+The deterministic service APIs below remain available for isolated compatibility
+use. They are not the production render path; production execution enters
+through `RenderPipeline` and `AgentRegistry`.
+
+Direct chapter analysis remains available for compatibility tooling:
 
 ```powershell
 python -m src.core.cli analyze chapter_001.json
@@ -51,11 +67,10 @@ The analyzer returns chapter summary, characters, locations, important events,
 emotional flow, story purpose, and cinematic scene suggestions. It does not
 generate prompts, images, or storyboards.
 
-## Storyboard Planner MVP
+## Compatibility storyboard API
 
-Task 004 provides deterministic storyboard planning through the
-`StoryboardPlanner` service. It consumes a validated `StoryAnalysis` and
-character memory records, then saves `storyboard.json`:
+`StoryboardPlanner` is retained as an internal deterministic compatibility
+service. Production storyboard execution uses the registered storyboard agent.
 
 ```python
 from pathlib import Path
@@ -73,10 +88,10 @@ planner.save()
 The planner creates scenes, supported shot types, camera purposes, and pacing.
 It does not generate prompts, images, or videos.
 
-## Production Prompt Generator MVP
+## Compatibility prompt API
 
-Task 005 converts each storyboard shot into structured, model-independent
-prompt data using only storyboard fields and character memory:
+`ProductionPromptGenerator` remains available for compatibility tests. The
+production prompt agent loads templates through `PromptLoader`.
 
 ```python
 from pathlib import Path
@@ -93,22 +108,23 @@ generator.save()
 
 The generator does not call AI models or image-generation systems.
 
-## Image Generator MVP
+## Renderer backend
 
-Task 006 sends structured prompts to ComfyUI and saves deterministic PNG names
-under `output/images/`. Configure the endpoint, workflow, and output directory
-with `COMFYUI_URL`, `WORKFLOW_PATH`, and `OUTPUT_DIRECTORY`.
+ComfyUI is an implementation behind the renderer interface. Production code
+resolves and validates renderer packages through `RendererManager` and
+`RendererResolver` before any backend request.
 
 ```python
 from pathlib import Path
 
-from src.services.image_generator import ImageGenerator
+from src.app.render_pipeline import RenderPipeline
 
-ImageGenerator().generate_file(Path("data/prompts.json"))
+RenderPipeline().render(Path("novel.epub"))
 ```
 
-The workflow JSON may use `{{positive_prompt}}` and `{{negative_prompt}}`
-placeholders. ComfyUI is not required for the test suite; API calls are mocked.
+Workflow packages may use supported placeholders such as
+`{{positive_prompt}}` and `{{negative_prompt}}`. Backend calls are mocked in
+the test suite.
 
 ## Tests and code quality
 
@@ -128,4 +144,6 @@ documentation lives in `docs/`; and future novel project data belongs in
 
 ## Release
 
-This repository is prepared for the v1.0.0 release.
+This repository is prepared for the v2.0.0 runtime convergence architecture
+lock. Provider credentials and a validated renderer package are deployment
+prerequisites for real rendering.

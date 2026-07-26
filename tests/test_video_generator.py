@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from src.models.video_generation import VideoGeneratorSettings
-from src.services.video_generator import VideoGenerationError, VideoGenerator
+from models.video_generation import VideoGeneratorSettings
+from services.video_generator import VideoGenerationError, VideoGenerator
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"valid test image"
 
@@ -50,7 +50,7 @@ def test_one_image_creates_expected_output_and_command(tmp_path):
     assert image.name not in calls[0]
 
 
-def test_multiple_images_are_sorted_by_shot_id(tmp_path):
+def test_multiple_images_preserve_render_result_order(tmp_path):
     write_png(tmp_path / "001-01-003.png")
     write_png(tmp_path / "001-01-001.png")
     write_png(tmp_path / "001-01-002.png")
@@ -71,8 +71,8 @@ def test_multiple_images_are_sorted_by_shot_id(tmp_path):
 
     assert result == tmp_path / "videos" / "chapter_001.mp4"
     manifest = manifests[0]
+    assert manifest.index("001-01-003.png") < manifest.index("001-01-001.png")
     assert manifest.index("001-01-001.png") < manifest.index("001-01-002.png")
-    assert manifest.index("001-01-002.png") < manifest.index("001-01-003.png")
 
 
 def test_missing_and_corrupt_images_are_skipped(tmp_path):

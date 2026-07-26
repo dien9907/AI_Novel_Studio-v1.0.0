@@ -9,16 +9,10 @@ from typing import Any, Iterable
 
 from pydantic import ValidationError
 
-try:
-    from ..models.character_memory import CharacterRecord
-    from ..models.story_analysis import StoryAnalysis
-    from ..models.storyboard import Shot, Storyboard, StoryboardScene
-    from ..utils.normalization import name_to_id, normalize_name
-except ImportError:
-    from models.character_memory import CharacterRecord
-    from models.story_analysis import StoryAnalysis
-    from models.storyboard import Shot, Storyboard, StoryboardScene
-    from utils.normalization import name_to_id, normalize_name
+from models.character_memory import CharacterRecord
+from models.story_analysis import StoryAnalysis
+from models.storyboard import Shot, Storyboard, StoryboardScene
+from utils.normalization import name_to_id, normalize_name
 
 logger = logging.getLogger(__name__)
 

@@ -1,0 +1,7 @@
+name: romance
+camera_intensity: low
+motion: gentle
+lighting: warm
+contrast: soft
+effects: [bokeh]
+composition_hints: [intimate framing, soft background]

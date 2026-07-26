@@ -1,0 +1,43 @@
+{
+  "chapter_id": "chapter_001",
+  "title": "Opening",
+  "summary": "A hero arrived. The chapter advances the narrative through this developing situation. The chapter advances the narrative through this developing situation.",
+  "characters": [
+    {
+      "name": "Unnamed protagonist",
+      "role": "protagonist",
+      "importance": "major",
+      "first_appearance": true
+    }
+  ],
+  "locations": [
+    {
+      "name": "Unspecified location"
+    }
+  ],
+  "important_events": [
+    {
+      "title": "Event 1",
+      "description": "A hero arrived."
+    }
+  ],
+  "emotional_flow": {
+    "beginning": "Neutral tension",
+    "middle": "Neutral tension",
+    "ending": "Neutral tension"
+  },
+  "story_purpose": [
+    "Introduce protagonist"
+  ],
+  "scene_suggestions": [
+    {
+      "title": "Scene 1: Narrative beat",
+      "purpose": "Advance the chapter's central story beat",
+      "participating_characters": [
+        "Unnamed protagonist"
+      ],
+      "location": "Unspecified location",
+      "emotion": "Neutral tension"
+    }
+  ]
+}

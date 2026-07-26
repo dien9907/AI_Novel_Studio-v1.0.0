@@ -4,10 +4,7 @@ from __future__ import annotations
 
 import re
 
-try:
-    from ...models.story_analysis import LocationAnalysis
-except ImportError:
-    from models.story_analysis import LocationAnalysis
+from models.story_analysis import LocationAnalysis
 
 
 class LocationExtractor:

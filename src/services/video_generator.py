@@ -11,7 +11,7 @@ import time
 from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
 
-from ..models.video_generation import VideoGenerationResult, VideoGeneratorSettings
+from models.video_generation import VideoGenerationResult, VideoGeneratorSettings
 
 logger = logging.getLogger(__name__)
 
@@ -54,9 +54,7 @@ class VideoGenerator:
     ) -> Path | None:
         """Generate a video from image paths, skipping missing or corrupt images."""
 
-        candidates = sorted(
-            (Path(path) for path in image_paths), key=lambda path: path.stem
-        )
+        candidates = [Path(path) for path in image_paths]
         return self._generate_images(candidates, chapter_id, preserve_order=True)
 
     def _generate_images(

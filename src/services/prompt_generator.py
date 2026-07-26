@@ -9,14 +9,9 @@ from typing import Any, Iterable
 
 from pydantic import ValidationError
 
-try:
-    from ..models.character_memory import CharacterRecord
-    from ..models.prompt import NegativePrompt, PositivePrompt, Prompt, PromptCollection
-    from ..models.storyboard import Shot, Storyboard, StoryboardScene
-except ImportError:
-    from models.character_memory import CharacterRecord
-    from models.prompt import NegativePrompt, PositivePrompt, Prompt, PromptCollection
-    from models.storyboard import Shot, Storyboard, StoryboardScene
+from models.character_memory import CharacterRecord
+from models.prompt import NegativePrompt, PositivePrompt, Prompt, PromptCollection
+from models.storyboard import Shot, Storyboard, StoryboardScene
 
 logger = logging.getLogger(__name__)
 

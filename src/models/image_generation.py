@@ -15,6 +15,13 @@ class ImageGeneratorSettings(BaseModel):
     request_timeout: float = Field(default=30.0, gt=0)
     poll_interval: float = Field(default=1.0, ge=0)
     generation_timeout: float = Field(default=120.0, gt=0)
+    seed: int = 0
+    steps: int = Field(default=30, gt=0)
+    cfg: float = Field(default=6.0, ge=0)
+    sampler: str = "DPM++ 2M"
+    scheduler: str = "Karras"
+    width: int = Field(default=1024, gt=0)
+    height: int = Field(default=1536, gt=0)
 
     @classmethod
     def from_env(cls) -> "ImageGeneratorSettings":
@@ -34,4 +41,3 @@ class ImageGenerationResult(BaseModel):
     output_path: Path | None = None
     success: bool
     error: str | None = None
-

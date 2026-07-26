@@ -1,0 +1,34 @@
+{
+  "chapter_id": "chapter_001",
+  "title": "Con Đường Bá Chủ",
+  "summary": "The chapter contains no narrative text. The story situation remains undefined. Further chapter content is needed for analysis.",
+  "characters": [],
+  "locations": [
+    {
+      "name": "Unspecified location"
+    }
+  ],
+  "important_events": [
+    {
+      "title": "No major event identified",
+      "description": "The chapter contains no readable narrative paragraphs."
+    }
+  ],
+  "emotional_flow": {
+    "beginning": "Neutral tension",
+    "middle": "Neutral tension",
+    "ending": "Neutral tension"
+  },
+  "story_purpose": [
+    "Character development"
+  ],
+  "scene_suggestions": [
+    {
+      "title": "Scene 1: Narrative beat",
+      "purpose": "Advance the chapter's central story beat",
+      "participating_characters": [],
+      "location": "Unspecified location",
+      "emotion": "Neutral tension"
+    }
+  ]
+}

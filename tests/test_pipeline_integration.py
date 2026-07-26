@@ -3,13 +3,13 @@
 from pathlib import Path
 from unittest.mock import Mock
 
-from src.models.story_analysis import ChapterInput
-from src.services.character_memory import CharacterMemory
-from src.services.image_generator import ImageGenerator
-from src.services.prompt_generator import ProductionPromptGenerator
-from src.services.story_analyzer import StoryAnalyzer
-from src.services.storyboard_planner import StoryboardPlanner
-from src.services.video_generator import VideoGenerator
+from models.story_analysis import ChapterInput
+from services.character_memory import CharacterMemory
+from services.image_generator import ImageGenerator
+from services.prompt_generator import ProductionPromptGenerator
+from services.story_analyzer import StoryAnalyzer
+from services.storyboard_planner import StoryboardPlanner
+from services.video_generator import VideoGenerator
 
 
 def test_complete_pipeline_produces_video_path(tmp_path: Path) -> None:

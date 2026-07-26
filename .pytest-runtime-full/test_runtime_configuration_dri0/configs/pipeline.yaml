@@ -1,0 +1,6 @@
+pipeline:
+  prompts_directory: prompts
+  prompt_versions:
+    judge: v1
+  agent_policies:
+    judge: quality_first

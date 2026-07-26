@@ -1,0 +1,21 @@
+id: test-renderer-v2
+display_name: Test Renderer
+description: Renderer used by infrastructure tests
+model: test-model
+recommended_genres: [fantasy]
+supported_visual_modes: [normal, combat]
+default_resolution:
+  width: 1024
+  height: 1024
+default_steps: 20
+default_cfg: 7.0
+default_sampler: euler
+default_scheduler: normal
+supports:
+  lora: true
+  ip_adapter: false
+  controlnet: false
+  hires_fix: true
+version: 1.0.0
+author: Test Author
+tags: [test]

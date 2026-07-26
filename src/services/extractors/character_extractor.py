@@ -4,10 +4,7 @@ from __future__ import annotations
 
 import re
 
-try:
-    from ...models.story_analysis import CharacterAnalysis
-except ImportError:
-    from models.story_analysis import CharacterAnalysis
+from models.story_analysis import CharacterAnalysis
 
 
 class CharacterExtractor:

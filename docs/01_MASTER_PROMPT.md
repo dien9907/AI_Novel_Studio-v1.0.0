@@ -1,4 +1,4 @@
-# AI Novel Studio - MASTER PROMPT
+# ARCHIVED — AI Novel Studio - MASTER PROMPT
 
 ## ROLE
 

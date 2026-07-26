@@ -3,13 +3,13 @@
 import json
 from pathlib import Path
 
-from src.models.story_analysis import (
+from models.story_analysis import (
     CharacterAnalysis,
     EmotionalFlow,
     StoryAnalysis,
 )
-from src.services.character_memory import CharacterMemory
-from src.utils.normalization import normalize_name
+from services.character_memory import CharacterMemory
+from utils.normalization import normalize_name
 
 
 def make_analysis(
@@ -94,4 +94,3 @@ def test_update_preserves_first_appearance_and_updates_last_seen(tmp_path: Path)
     assert character.last_seen == "chapter_002"
     assert character.role == "supporting character"
     assert character.importance == "supporting"
-

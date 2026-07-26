@@ -1,0 +1,51 @@
+id: illustrious-xl-cinematic-v1
+display_name: Illustrious XL Cinematic
+description: >-
+  The first production Illustrious XL renderer package for Chinese manhua and
+  cinematic anime production workflows.
+model: illustrious-xl
+recommended_genres:
+  - chinese-manhua
+  - cinematic-anime
+  - fantasy
+  - action
+  - romance
+supported_visual_modes:
+  - normal
+  - combat
+  - comedy
+  - flashback
+  - romance
+  - dream
+  - inner_monologue
+default_resolution:
+  width: 1024
+  height: 1536
+default_steps: 30
+default_cfg: 6.0
+default_sampler:
+  id: dpmpp_2m
+  display_name: DPM++ 2M
+default_scheduler:
+  id: karras
+  display_name: Karras
+supports:
+  lora: true
+  ip_adapter: false
+  controlnet: false
+  hires_fix: false
+version: 1.0.0
+author: Novel AI Studio
+tags:
+  - illustrious-xl
+  - chinese-manhua
+  - cinematic-anime
+  - portrait
+requirements:
+  required_checkpoints:
+    - Illustrious-XL-v2.0.safetensors
+  required_loras:
+    - StS-Illustrious-Detail-Slider-v1_0.safetensors
+  required_vaes: []
+  required_embeddings: []
+  required_custom_nodes: []

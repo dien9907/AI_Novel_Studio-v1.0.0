@@ -3,15 +3,15 @@
 import json
 from pathlib import Path
 
-from src.models.character_memory import CharacterRecord
-from src.models.story_analysis import (
+from models.character_memory import CharacterRecord
+from models.story_analysis import (
     CharacterAnalysis,
     EmotionalFlow,
     SceneSuggestion,
     StoryAnalysis,
 )
-from src.services.character_memory import CharacterMemory
-from src.services.storyboard_planner import StoryboardPlanner
+from services.character_memory import CharacterMemory
+from services.storyboard_planner import StoryboardPlanner
 
 
 def make_analysis(

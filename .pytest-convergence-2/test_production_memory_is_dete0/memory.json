@@ -1,0 +1,34 @@
+{
+  "judge_failures": [
+    {
+      "scene": "1",
+      "issue": "drift"
+    }
+  ],
+  "successful_prompts": [
+    {
+      "shot": "1"
+    }
+  ],
+  "renderer_history": [
+    "renderer-v1"
+  ],
+  "retry_history": [
+    {
+      "scene": "1",
+      "attempt": 1
+    }
+  ],
+  "visual_mode_history": [
+    {
+      "scene": "1",
+      "mode": "combat"
+    }
+  ],
+  "character_drift_history": [
+    {
+      "scene": "1",
+      "character": "hero"
+    }
+  ]
+}

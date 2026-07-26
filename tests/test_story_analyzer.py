@@ -2,8 +2,8 @@
 
 import json
 
-from src.models.story_analysis import CharacterAnalysis, ChapterInput
-from src.services.story_analyzer import StoryAnalyzer
+from models.story_analysis import CharacterAnalysis, ChapterInput
+from services.story_analyzer import StoryAnalyzer
 
 
 def test_analyzer_returns_requested_analysis_fields() -> None:

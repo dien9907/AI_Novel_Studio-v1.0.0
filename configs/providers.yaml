@@ -1,0 +1,9 @@
+providers:
+  - id: gemini
+    enabled: true
+  - id: qwen
+    enabled: true
+  - id: deepseek
+    enabled: true
+  - id: rule
+    enabled: true

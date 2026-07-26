@@ -1,0 +1,18 @@
+pipeline:
+  prompts_directory: prompts
+  prompt_versions:
+    story_analysis: v1
+    storyboard: v1
+    prompt_generation: v1
+    visual_mode: v1
+    judge: v1
+  agent_policies:
+    story_analysis: quality_first
+    prompt_generation: balanced
+    judge: quality_first
+  judge_thresholds:
+    pass_score: 0.90
+    retry_seed_score: 0.80
+    regenerate_prompt_score: 0.60
+  ffmpeg:
+  executable: ffmpeg

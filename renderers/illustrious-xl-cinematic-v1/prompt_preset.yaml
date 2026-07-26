@@ -1,0 +1,10 @@
+positive_prefix: "masterpiece, best quality, cinematic lighting, highly detailed, Chinese manhua, dynamic composition, anime illustration, sharp focus"
+negative_prefix: "low quality, blurry, bad anatomy, extra fingers, extra limbs, watermark, logo, text, cropped, jpeg artifacts"
+quality_tags:
+  - masterpiece
+  - best quality
+  - highly detailed
+style_tags:
+  - Chinese manhua
+  - cinematic anime
+  - anime illustration

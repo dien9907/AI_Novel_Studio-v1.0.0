@@ -1,0 +1,38 @@
+{
+  "chapter_id": "001",
+  "scenes": [
+    {
+      "scene_id": "001-01",
+      "title": "Opening",
+      "purpose": "Introduce protagonist",
+      "location": "Bedroom",
+      "characters": [
+        "lac_nam"
+      ],
+      "emotion": "Confusion",
+      "pacing": "moderate",
+      "shots": [
+        {
+          "shot_id": 1,
+          "type": "establishing",
+          "purpose": "Establish the scene location"
+        },
+        {
+          "shot_id": 2,
+          "type": "wide",
+          "purpose": "Establish scene and protagonist context"
+        },
+        {
+          "shot_id": 3,
+          "type": "medium",
+          "purpose": "Introduce the protagonist"
+        },
+        {
+          "shot_id": 4,
+          "type": "close_up",
+          "purpose": "Show the protagonist's emotion"
+        }
+      ]
+    }
+  ]
+}
